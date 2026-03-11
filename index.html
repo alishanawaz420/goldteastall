@@ -1,0 +1,1148 @@
+]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golda Tea Stall · Bangla Gogara, Okara</title>
+  <!-- Professional fonts: elegant serif & clean mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #F7EDD8;
+      --chai: #C4742A;
+      --chai-light: #D4883E;
+      --chai-deep: #7A3E10;
+      --charcoal: #1E1208;
+      --charcoal-mid: #2B1A0E;
+      --charcoal-light: #3A2410;
+      --gold: #E8B84B;
+      --gold-light: #F2CB6A;
+      --terra: #C1603A;
+      --text-muted: rgba(247, 237, 216, 0.62);
+      --text-faint: rgba(247, 237, 216, 0.35);
+      --max-width: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--charcoal);
+      color: var(--cream);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* subtle grain overlay – refined texture */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.1;
+      color: var(--cream);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+    }
+
+    p {
+      font-family: 'Lora', serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* utility classes */
+    .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .divider {
+      width: 55px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1rem 0 1.8rem;
+    }
+
+    .divider-center {
+      width: 55px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto 1.8rem;
+    }
+
+    .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* buttons – elevated & professional */
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+      text-decoration: none;
+      border-radius: 0;
+    }
+
+    .btn-primary {
+      background: var(--chai);
+      color: var(--charcoal);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(232, 184, 75, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(247, 237, 216, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* navigation – cleaner & more minimal */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(30, 18, 8, 0.98), rgba(30, 18, 8, 0.7));
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247, 237, 216, 0.06);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .logo span {
+      color: var(--cream);
+      font-weight: 400;
+      font-style: italic;
+      font-size: 0.75em;
+      margin-left: 0.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.75;
+      transition: 0.2s;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .nav-tel {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      color: var(--charcoal);
+      background: var(--gold);
+      padding: 0.5rem 1.3rem;
+      transition: 0.25s;
+      font-weight: 500;
+    }
+
+    .nav-tel:hover {
+      background: var(--chai-light);
+      color: var(--charcoal);
+    }
+
+    /* hero – refined atmosphere */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 55% 35%, rgba(196, 116, 42, 0.2) 0%, transparent 60%),
+                  radial-gradient(ellipse 45% 60% at 15% 75%, rgba(232, 184, 75, 0.07) 0%, transparent 60%),
+                  linear-gradient(165deg, #0f0804 0%, #1E1208 40%, #2B1A0E 70%, #1a0d06 100%);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      filter: sepia(0.6);
+    }
+
+    /* steam effect – subtle */
+    .steam {
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: 150px;
+      pointer-events: none;
+    }
+
+    .steam span {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 237, 216, 0.15);
+      left: 50%;
+      animation: rise 4s ease-out infinite;
+    }
+
+    .steam span:nth-child(1) { width: 40px; height: 40px; margin-left: -20px; animation-delay: 0s; }
+    .steam span:nth-child(2) { width: 70px; height: 70px; margin-left: -35px; animation-delay: 0.9s; }
+    .steam span:nth-child(3) { width: 110px; height: 110px; margin-left: -55px; animation-delay: 1.8s; }
+    .steam span:nth-child(4) { width: 150px; height: 150px; margin-left: -75px; animation-delay: 2.7s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.3; }
+      100% { transform: translateY(-200px) scale(2); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 900px;
+      padding: 0 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted);
+      max-width: 550px;
+      margin: 1.3rem auto 0;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 8%;
+      right: 8%;
+      width: 110px;
+      height: 110px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      animation: rotate 20s linear infinite;
+    }
+
+    .hero-badge-inner {
+      animation: rotateReverse 20s linear infinite;
+    }
+
+    .hero-badge small {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.15em;
+      margin-top: 0.2rem;
+    }
+
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotateReverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.2s forwards;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      width: 1px;
+      height: 30px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: pulseHeight 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeight {
+      0%, 100% { height: 15px; opacity: 0.3; }
+      50% { height: 30px; opacity: 0.9; }
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* marquee – refined */
+    .marquee {
+      overflow: hidden;
+      background: var(--chai-deep);
+      padding: 0.8rem 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scroll 30s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 0 2rem;
+      white-space: nowrap;
+      opacity: 0.8;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      margin-left: 2rem;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* about section */
+    #about { padding: 8rem 2rem; }
+    .about-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: sepia(0.2) contrast(1.05);
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 45%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 4px solid var(--charcoal);
+    }
+
+    .about-badge {
+      position: absolute;
+      top: -1.2rem;
+      left: -1.2rem;
+      width: 90px;
+      height: 90px;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .about-badge small {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.1em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(247, 237, 216, 0.1);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    /* menu tabs – refined */
+    #menu { padding: 7rem 2rem; background: rgba(196, 116, 42, 0.03); }
+    .menu-header { text-align: center; margin-bottom: 3rem; }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.2rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(247, 237, 216, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      padding: 0.8rem 2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab.active, .tab:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .menu-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+    }
+
+    .menu-card {
+      background: rgba(247, 237, 216, 0.02);
+      border: 1px solid rgba(247, 237, 216, 0.06);
+      transition: 0.3s;
+    }
+
+    .menu-card:hover {
+      background: rgba(196, 116, 42, 0.1);
+      border-color: rgba(196, 116, 42, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .menu-card img {
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      filter: sepia(0.15) brightness(0.88);
+    }
+
+    .menu-card:hover img { filter: sepia(0) brightness(1); }
+
+    .menu-body { padding: 1.5rem; }
+    .menu-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .menu-price {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .menu-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.8rem;
+      background: rgba(196, 116, 42, 0.2);
+      color: var(--chai-light);
+      border: 1px solid rgba(196, 116, 42, 0.3);
+    }
+
+    .menu-badge.bestseller { background: rgba(232, 184, 75, 0.15); color: var(--gold); border-color: rgba(232,184,75,0.3); }
+
+    /* gallery grid – more dynamic */
+    #gallery { padding: 6rem 0; }
+    .gallery-header { text-align: center; padding: 0 2rem; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 5px;
+      padding: 0 5px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(0.15) brightness(0.9);
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); filter: sepia(0) brightness(1.02); }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 0.7rem;
+      left: 0.7rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.18em;
+      background: rgba(30, 18, 8, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 0.2rem 0.8rem;
+      color: var(--cream);
+    }
+
+    .g1 { grid-column: 1/5; grid-row: 1; }
+    .g2 { grid-column: 5/8; grid-row: 1/3; }
+    .g3 { grid-column: 8/10; grid-row: 1; }
+    .g4 { grid-column: 10/13; grid-row: 1; }
+    .g5 { grid-column: 1/4; grid-row: 2; }
+    .g6 { grid-column: 4/6; grid-row: 2; }
+    .g7 { grid-column: 8/13; grid-row: 2; }
+
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g1, .g2, .g3, .g4, .g5, .g6, .g7 { grid-column: auto; grid-row: auto; height: 200px; }
+    }
+
+    /* testimonial cards – elevated */
+    #testimonials { padding: 7rem 2rem; background: rgba(196, 116, 42, 0.02); border-top: 1px solid rgba(196,116,42,0.1); border-bottom: 1px solid rgba(196,116,42,0.1); }
+    .testimonial-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .testimonial-card {
+      padding: 2rem;
+      background: rgba(247, 237, 216, 0.02);
+      border: 1px solid rgba(247, 237, 216, 0.05);
+      transition: 0.3s;
+    }
+
+    .testimonial-card:hover { border-color: rgba(196, 116, 42, 0.3); transform: translateY(-5px); }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .quote {
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      background: var(--chai-deep);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .author-info {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .author-location {
+      font-size: 0.8rem;
+      color: var(--text-faint);
+      font-style: italic;
+      text-transform: none;
+    }
+
+    /* location section – professional */
+    #location { padding: 7rem 2rem; }
+    .location-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+    }
+
+    .info-block h3 {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin: 2rem 0 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(196, 116, 42, 0.2);
+    }
+
+    .info-block h3:first-of-type { margin-top: 0; }
+
+    .info-block address {
+      font-style: normal;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table td {
+      padding: 0.4rem 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hours-table td:last-child { text-align: right; color: var(--cream); }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      aspect-ratio: 16/11;
+      border: none;
+      filter: sepia(0.2) contrast(1.03) brightness(0.9);
+      border: 1px solid rgba(247,237,216,0.1);
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid rgba(247, 237, 216, 0.08);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(247,237,216,0.06);
+    }
+
+    .footer-brand p {
+      font-size: 0.92rem;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: var(--max-width);
+      margin: 1.5rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--text-faint);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-tel { display: none; }
+      .about-grid, .location-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2.8rem; }
+      .hero-badge { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION (clean, minimal) -->
+<nav>
+  <a href="#" class="logo">Golda<span>Tea Stall</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#location">Contact</a></li>
+  </ul>
+  <a href="tel:03046415524" class="nav-tel">📞 0304-6415524</a>
+</nav>
+
+<!-- HERO SECTION (elegant) -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="steam">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">📍 Bangla Gogara City, Okara · Open 5 AM</span>
+    <h1 class="hero-title">Golda<em>Tea Stall</em></h1>
+    <p class="hero-sub">Finest chai, fresh rice & wholesome food — served with the warmth of Punjab.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Our Menu →</a>
+      <a href="tel:03046415524" class="btn-outline">📞 0304-6415524</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-inner">GTS<small>Okara</small></div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- MARQUEE (specialities) -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Doodh Patti</span><span class="marquee-item">Kashmiri Chai</span>
+    <span class="marquee-item">Biryani</span><span class="marquee-item">Masala Chai</span>
+    <span class="marquee-item">Daal Chawal</span><span class="marquee-item">Adrak Chai</span>
+    <span class="marquee-item">Chicken Karahi</span><span class="marquee-item">Karak Chai</span>
+    <span class="marquee-item">Paratha</span><span class="marquee-item">Halwa Puri</span>
+    <span class="marquee-item">Doodh Patti</span><span class="marquee-item">Kashmiri Chai</span>
+    <span class="marquee-item">Biryani</span><span class="marquee-item">Masala Chai</span>
+    <span class="marquee-item">Daal Chawal</span><span class="marquee-item">Adrak Chai</span>
+    <span class="marquee-item">Chicken Karahi</span><span class="marquee-item">Karak Chai</span>
+  </div>
+</div>
+
+<!-- ABOUT SECTION (refined) -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <img class="about-main" src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=800&q=85" alt="Chai at Golda" loading="lazy">
+      <img class="about-accent" src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&q=80" alt="Chai spices" loading="lazy">
+      <div class="about-badge">GTS<small>est. 2020</small></div>
+    </div>
+    <div class="reveal delay-2">
+      <span class="label">Our Story</span>
+      <h2>Brewed with Love,<br>Served with Pride.</h2>
+      <div class="divider"></div>
+      <p>Golda Tea Stall is the heart of Bangla Gogara City, Okara. We started with a single pot of chai and a dream — to give our neighbourhood the finest cup at an honest price.</p>
+      <br>
+      <p>Today we serve over <strong style="color:var(--gold)">500 cups</strong> of chai daily alongside fresh biryani, daal chawal, paratha, and seasonal specials. Every item cooked fresh, every morning, with love.</p>
+      <div class="stats-grid">
+        <div><div class="stat-number">500+</div><div class="stat-label">Daily Cups</div></div>
+        <div><div class="stat-number">15+</div><div class="stat-label">Menu Items</div></div>
+        <div><div class="stat-number">5 AM</div><div class="stat-label">Opens Daily</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION (dynamic, professional) -->
+<section id="menu">
+  <div class="menu-header">
+    <span class="label">What We Serve</span>
+    <h2>Our Menu</h2>
+    <div class="divider-center"></div>
+    <p style="max-width:540px; margin:0 auto;">Fresh brewed, freshly cooked. Every day at Bangla Gogara City, Okara.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-cat="chai">☕ Chai</button>
+    <button class="tab" data-cat="food">🍚 Rice & Food</button>
+    <button class="tab" data-cat="special">⭐ Specials</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <div style="text-align:center; margin-top:3rem;">
+    <a href="#" class="btn-primary">View Full Menu →</a>
+  </div>
+</section>
+
+<!-- GALLERY SECTION (curated) -->
+<section id="gallery">
+  <div class="gallery-header">
+    <span class="label">From Our Stall</span>
+    <h2>A Peek Inside Golda</h2>
+    <div class="divider-center"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1"><img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=700&q=80" alt="Morning chai" loading="lazy"><span class="gallery-label">Morning Brew</span></div>
+    <div class="gallery-item g2"><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=700&q=80" alt="Kashmiri chai"><span class="gallery-label">Kashmiri Chai</span></div>
+    <div class="gallery-item g3"><img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=700&q=80" alt="Spices"><span class="gallery-label">Chai Masala</span></div>
+    <div class="gallery-item g4"><img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700&q=80" alt="Biryani"><span class="gallery-label">Biryani</span></div>
+    <div class="gallery-item g5"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=700&q=80" alt="Brewing"><span class="gallery-label">Brewing</span></div>
+    <div class="gallery-item g6"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80" alt="Daal chawal"><span class="gallery-label">Daal Chawal</span></div>
+    <div class="gallery-item g7"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=80" alt="Karahi"><span class="gallery-label">Chicken Karahi</span></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (authentic) -->
+<section id="testimonials">
+  <div style="text-align:center; margin-bottom:3.5rem;">
+    <span class="label">What Customers Say</span>
+    <h2>Loved by Okara</h2>
+    <div class="divider-center"></div>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="quote">"Best chai in all of Okara — no debate. I drive from Model Town just for it."</p><div class="author"><div class="avatar">A</div><div><span class="author-info">Ahmad Raza</span><span class="author-location"> Model Town</span></div></div></div>
+    <div class="testimonial-card reveal delay-2"><div class="stars">★★★★★</div><p class="quote">"Their Doodh Patti is exactly how my nana used to make it. Strong, creamy, perfect."</p><div class="author"><div class="avatar">S</div><div><span class="author-info">Sadia Noor</span><span class="author-location"> Bangla Gogara</span></div></div></div>
+    <div class="testimonial-card reveal delay-3"><div class="stars">★★★★★</div><p class="quote">"Rs. 180 for biryani this good? A true institution of Okara district."</p><div class="author"><div class="avatar">U</div><div><span class="author-info">Usman Tariq</span><span class="author-location"> City Center</span></div></div></div>
+    <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="quote">"Open at 5 AM sharp. Chai always hot, paratha always fresh. Best way to start the day."</p><div class="author"><div class="avatar">F</div><div><span class="author-info">Fatima Malik</span><span class="author-location"> Gogara City</span></div></div></div>
+  </div>
+</section>
+
+<!-- LOCATION & CONTACT (clear, actionable) -->
+<section id="location">
+  <div class="wrap" style="text-align:center; margin-bottom:3rem;">
+    <span class="label">Find Us</span>
+    <h2>Visit Golda Tea Stall</h2>
+    <div class="divider-center"></div>
+  </div>
+  <div class="location-grid wrap">
+    <div class="info-block reveal">
+      <h3>📍 Address</h3>
+      <address><strong style="color:var(--cream)">Golda Tea Stall</strong><br>Bangla Gogara City<br>District Okara, Punjab</address>
+      <h3>📞 Phone & WhatsApp</h3>
+      <a href="tel:03046415524" class="phone-link">📱 0304-6415524</a><br>
+      <a href="https://wa.me/923046415524" target="_blank" class="phone-link" style="font-size:1rem;">💬 WhatsApp Us</a>
+      <h3>🕐 Hours</h3>
+      <table class="hours-table"><tr><td>Mon–Thu</td><td>5:00 AM – 11:00 PM</td></tr><tr><td>Friday</td><td>5:00 AM – 1:00 AM</td></tr><tr><td>Saturday</td><td>5:00 AM – 12:00 AM</td></tr><tr><td>Sunday</td><td>6:00 AM – 10:00 PM</td></tr></table>
+      <a href="https://www.google.com/maps/search/Bangla+Gogara+City+Okara+Pakistan" target="_blank" class="btn-primary" style="margin-top:1.5rem;">Open in Google Maps →</a>
+    </div>
+    <div class="reveal delay-2">
+      <iframe class="map-frame" title="Golda Tea Stall location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d443748.9!2d73.2969!3d30.8097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b19977a749a95%3A0x8fc72acef5df14ce!2sOkara%2C+Punjab%2C+Pakistan!5e0!3m2!1sen!2spk!4v1734567890" allowfullscreen="" loading="lazy"></iframe>
+      <p style="font-family:'DM Mono',monospace; font-size:0.55rem; text-align:center; color:var(--text-faint); margin-top:0.6rem;">📍 Bangla Gogara City, Okara</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section id="cta" style="padding:6rem 2rem; text-align:center; background:linear-gradient(180deg,transparent 0%, rgba(196,116,42,0.06) 50%, transparent 100%);">
+  <span class="label">Ready to Visit?</span>
+  <h2>Come for the Chai,<br><em style="font-style:italic; color:var(--gold);">Stay for the Food.</em></h2>
+  <div class="divider-center"></div>
+  <p style="max-width:500px; margin:0 auto 2.5rem;">Bangla Gogara City, Okara. Every day from 5 AM. Always fresh, always warm.</p>
+  <div class="hero-btns">
+    <a href="tel:03046415524" class="btn-primary">📞 Call: 0304-6415524</a>
+    <a href="https://wa.me/923046415524" target="_blank" class="btn-outline">💬 WhatsApp Order</a>
+  </div>
+</section>
+
+<!-- FOOTER (elegant) -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="font-size:1.5rem;">Golda<span style="font-style:italic;">Tea Stall</span></div>
+      <p>Serving authentic chai, fresh food, and warm hospitality in Bangla Gogara City, Okara.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#about">About</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div class="footer-col"><h4>Specialties</h4><ul><li>Doodh Patti</li><li>Kashmiri Chai</li><li>Biryani</li><li>Daal Chawal</li></ul></div>
+    <div class="footer-col"><h4>Find Us</h4><ul><li>📍 Bangla Gogara City</li><li>Okara, Punjab</li><li><a href="tel:03046415524" style="color:var(--gold);">📞 0304-6415524</a></li><li>🕐 Open 5 AM daily</li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Golda Tea Stall — Bangla Gogara, Okara. All rights reserved.</p>
+    <p>Designed with ☕ for the people of Okara</p>
+  </div>
+</footer>
+
+<!-- MENU DATA & SCRIPT (clean, functional) -->
+<script>
+  (function() {
+    const menuDB = {
+      chai: [
+        { name:'Doodh Patti', price:'Rs. 40', desc:'Classic Pakistani milk tea. Strong, creamy, soul-warming.', badge:'Bestseller', bs:true, img:'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=500&q=80' },
+        { name:'Kashmiri Chai', price:'Rs. 80', desc:'Pink noon chai with pistachios and cardamom.', badge:'Signature', bs:false, img:'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500&q=80' },
+        { name:'Masala Chai', price:'Rs. 60', desc:'Seven fresh spices — ginger, cinnamon, cloves.', badge:'Spicy', bs:false, img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80' },
+        { name:'Adrak Chai', price:'Rs. 50', desc:'Fresh ginger steeped in Assam tea.', badge:'Morning Fav', bs:false, img:'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=80' }
+      ],
+      food: [
+        { name:'Biryani', price:'Rs. 180', desc:'Fragrant basmati with slow-braised chicken.', badge:'Bestseller', bs:true, img:'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500&q=80' },
+        { name:'Daal Chawal', price:'Rs. 120', desc:'Yellow lentils tempered with cumin, over rice.', badge:'Daily Special', bs:false, img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80' },
+        { name:'Chicken Karahi', price:'Rs. 250', desc:'Wok-cooked karahi — tomatoes, ginger, garam masala.', badge:'Popular', bs:false, img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80' },
+        { name:'Paratha', price:'Rs. 50', desc:'Flaky buttered whole-wheat flatbread.', badge:'Breakfast', bs:false, img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80' }
+      ],
+      special: [
+        { name:'Golda Special Chai', price:'Rs. 100', desc:'House blend — 9 spices, saffron, aged Darjeeling.', badge:'Exclusive', bs:true, img:'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=500&q=80' },
+        { name:'Thali Meal', price:'Rs. 350', desc:'Complete meal — rice, daal, sabzi, roti, raita.', badge:'Best Value', bs:true, img:'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&q=80' },
+        { name:'Paratha & Chai Combo', price:'Rs. 80', desc:'One paratha + one doodh patti. Classic deal.', badge:'Combo', bs:true, img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80' },
+        { name:'Halwa Puri', price:'Rs. 90', desc:'Weekend breakfast — halwa, puris, channay. Sat & Sun only.', badge:'Weekend', bs:false, img:'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&q=80' }
+      ]
+    };
+
+    const grid = document.getElementById('menuGrid');
+    const tabs = document.querySelectorAll('.tab');
+
+    function renderMenu(cat) {
+      grid.innerHTML = menuDB[cat].map(item => `
+        <div class="menu-card reveal">
+          <img src="${item.img}" alt="${item.name}" loading="lazy">
+          <div class="menu-body">
+            <div class="menu-header-row"><span class="menu-name">${item.name}</span><span class="menu-price">${item.price}</span></div>
+            <p class="menu-desc">${item.desc}</p>
+            <span class="menu-badge ${item.bs ? 'bestseller' : ''}">${item.badge}</span>
+          </div>
+        </div>
+      `).join('');
+      observeReveal(); // re-run observer
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderMenu(tab.dataset.cat);
+      });
+    });
+
+    renderMenu('chai');
+
+    // reveal observer
+    function observeReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+      }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+    observeReveal();
+  })();
+</script>
+</body>
+</html>
